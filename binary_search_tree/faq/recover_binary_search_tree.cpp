@@ -48,3 +48,5 @@ void recoverTree(TreeNode *root)
 
     (first && last) ? std::swap(first->val, last->val) : std::swap(first->val, middle->val);
 }
+
+// https://leetcode.com/problems/recover-binary-search-tree/description/
