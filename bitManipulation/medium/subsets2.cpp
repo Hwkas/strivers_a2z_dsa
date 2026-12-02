@@ -61,7 +61,9 @@ std::vector<std::vector<int> > subsetsWithDup(std::vector<int> &nums)
             if (j & 1)
             {
                 temp.push_back(nums[k]);
-                hashcode += std::to_string(nums[k]);
+                // ',' separator: without it [-10] and [-1,0] both become "-10" and [-1,0] is dropped
+                // (with it they are "-10," vs "-1,0,"). Test input: {-10, -1, 0} → 8 subsets.
+                hashcode += std::to_string(nums[k]) + ',';
             }
             j >>= 1;
             k++;
