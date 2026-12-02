@@ -63,7 +63,8 @@ bool is_valid_distance(const std::vector<int> &arr, int k, long double distance)
     for (int i = 0; i < (n - 1); i++)
     {
         int number_in_between = ((arr[i + 1] - arr[i]) / distance);
-        if (((arr[i + 1] - arr[i]) / distance) == (number_in_between * distance))
+        // gap divides exactly into `distance` pieces → one fewer station needed
+        if ((arr[i + 1] - arr[i]) == (number_in_between * distance))
         {
             number_in_between--;
         }

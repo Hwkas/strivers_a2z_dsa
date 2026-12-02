@@ -54,6 +54,13 @@ int last_occurrence(const std::vector<int> &arr, int k)
 int count_occurrence(const std::vector<int> &arr, int k)
 {
     int first_occurrence_index = first_occurrence(arr, k);
+
+    // k not present: both searches return -1, and (-1) - (-1) + 1 would wrongly give 1
+    if (first_occurrence_index == -1)
+    {
+        return 0;
+    }
+
     int last_occurrence_index = last_occurrence(arr, k);
     return (last_occurrence_index - first_occurrence_index + 1);
 }

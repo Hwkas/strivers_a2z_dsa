@@ -43,6 +43,9 @@ int findKRotation(std::vector<int> &arr)
             high = mid;
         }
     }
+
+    // low == high == index of the minimum == number of rotations
+    return low;
 }
 
 int main()
