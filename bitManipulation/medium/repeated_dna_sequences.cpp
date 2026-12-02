@@ -7,7 +7,8 @@ std::vector<std::string> findRepeatedDnaSequences(std::string s)
     int size = s.size();
 
     for (int t = 0, i = 0; i < size; i++)
-        if (m[t = ((t << 3) & 0x3FFFFFFF) | (s[i] & 7)]++ == 1)
+        // mask to 27 bits BEFORE shifting so the int never overflows (same result as (t << 3) & 0x3FFFFFFF)
+        if (m[t = ((t & 0x7FFFFFF) << 3) | (s[i] & 7)]++ == 1)
             r.push_back(s.substr(i - 9, 10));
     return r;
     // std::vector<std::string> repated_sequences;

@@ -16,7 +16,6 @@ std::string toHex(int num)
         n = (1LL << 32) + num;
         // unsigned n = num;
     }
-    std::cout << n << std::endl;
     while (n > 0)
     {
         // n &= 15 == n %= 16
