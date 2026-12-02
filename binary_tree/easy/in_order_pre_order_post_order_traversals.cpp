@@ -11,32 +11,32 @@ public:
 };
 
 // Recursive
-void traverse(TreeNode *root, std::vector<std::vector<int>> &result)
-{
-    if (root == nullptr)
-    {
-        return;
-    }
+// void traverse(TreeNode *root, std::vector<std::vector<int>> &result)
+// {
+//     if (root == nullptr)
+//     {
+//         return;
+//     }
 
-    result[1].push_back(root->data);
+//     result[1].push_back(root->data);
 
-    traverse(root->left, result);
+//     traverse(root->left, result);
 
-    result[0].push_back(root->data);
+//     result[0].push_back(root->data);
 
-    traverse(root->right, result);
+//     traverse(root->right, result);
 
-    result[2].push_back(root->data);
-}
+//     result[2].push_back(root->data);
+// }
 
-std::vector<std::vector<int>> getTreeTraversal(TreeNode *root)
-{
-    std::vector<std::vector<int>> result(3);
+// std::vector<std::vector<int>> getTreeTraversal(TreeNode *root)
+// {
+//     std::vector<std::vector<int>> result(3);
 
-    traverse(root, result);
+//     traverse(root, result);
 
-    return result;
-}
+//     return result;
+// }
 
 // Iterative
 std::vector<std::vector<int>> getTreeTraversal(TreeNode *root)
