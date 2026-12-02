@@ -18,7 +18,7 @@ int kthElement(std::vector<int> &arr1, std::vector<int> &arr2, int n, int m, int
         int left2 = (cut2 == 0) ? INT_MIN : arr2[cut2 - 1];
 
         int right1 = (cut1 == n) ? INT_MAX : arr1[cut1];
-        int right2 = (cut2 == n) ? INT_MAX : arr2[cut2];
+        int right2 = (cut2 == m) ? INT_MAX : arr2[cut2]; // m = size of arr2 (n would read past its end)
 
         if ((left1 <= right2) && (left2 <= right1))
         {
