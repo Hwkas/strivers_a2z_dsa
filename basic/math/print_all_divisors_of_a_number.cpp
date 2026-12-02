@@ -19,8 +19,10 @@
 // Optimal approach
 int *printDivisors(int n, int &size)
 {
-    int *arr = new int[100];
     int sqrtN = sqrt(n);
+    // Divisors come in pairs (i, n/i) with i <= sqrt(n), so there are at most 2*sqrt(n) of them.
+    // A fixed new int[100] overflows for e.g. n = 83160, which has 128 divisors.
+    int *arr = new int[2 * sqrtN + 1];
 
     for (int i = 1; i <= sqrtN; ++i)
     {
