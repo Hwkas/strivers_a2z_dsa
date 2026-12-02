@@ -9,14 +9,15 @@ void dfs(
     int row,
     int col)
 {
-    if ((row == (n - 1)) && (col == (n - 1)))
+    // Check bounds / blocked cell FIRST, so a blocked destination (or blocked 1x1 maze) is not counted as reached
+    if ((row == n) || (col == n) || (row < 0) || (col < 0) || (arr[row][col] == 0))
     {
-        result.push_back(path);
         return;
     }
 
-    if ((row == n) || (col == n) || (row < 0) || (col < 0) || (arr[row][col] == 0))
+    if ((row == (n - 1)) && (col == (n - 1)))
     {
+        result.push_back(path);
         return;
     }
 

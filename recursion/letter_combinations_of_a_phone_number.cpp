@@ -59,6 +59,12 @@ void generateCombinations(
 
 std::vector<std::string> letterCombinations(std::string digits)
 {
+    // No digits → no combinations (without this the base case returns [""])
+    if (digits.empty())
+    {
+        return {};
+    }
+
     std::vector<std::string> result;
     std::string seq;
     std::vector<std::string> keypad = {"abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
