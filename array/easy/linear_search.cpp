@@ -26,4 +26,4 @@ int main()
     return 0;
 }
 
-// https://leetcode.com/problems/move-zeroes/description/
+// https://www.naukri.com/code360/problems/linear-search_624470
