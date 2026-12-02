@@ -20,7 +20,6 @@ bool isPalindrome(std::string s)
             refined_s.push_back(i);
         }
     }
-    std::cout << refined_s << std::endl;
     return (refined_s.empty() ? true : solve(refined_s, 0, refined_s.size() - 1));
 }
 
