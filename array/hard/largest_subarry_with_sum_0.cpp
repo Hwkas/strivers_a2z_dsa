@@ -39,7 +39,6 @@ int maxLen(std::vector<int> &arr)
         }
         else
         {
-            std::cout << "i: " << i << std::endl;
             map[sum] = i;
         }
     }
