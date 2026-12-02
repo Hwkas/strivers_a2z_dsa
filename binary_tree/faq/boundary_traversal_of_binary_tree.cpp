@@ -89,6 +89,12 @@ std::vector<int> traverseBoundary(TreeNode<int> *root)
 
     std::vector<int> result = {root->data};
 
+    // A single node is both root and leaf; without this the leaf pass adds it a second time
+    if (!root->left && !root->right)
+    {
+        return result;
+    }
+
     leftTraversal(root->left, result);
     inorderTraversal(root, result);
     rightTraversal(root->right, result);

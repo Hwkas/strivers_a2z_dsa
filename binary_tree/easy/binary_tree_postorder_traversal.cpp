@@ -11,26 +11,26 @@ struct TreeNode
 };
 
 // Recursive
-void traverse(TreeNode *root, std::vector<int> &result)
-{
-    if (root == nullptr)
-    {
-        return;
-    }
+// void traverse(TreeNode *root, std::vector<int> &result)
+// {
+//     if (root == nullptr)
+//     {
+//         return;
+//     }
 
-    traverse(root->left, result);
-    traverse(root->right, result);
-    result.push_back(root->val);
-}
+//     traverse(root->left, result);
+//     traverse(root->right, result);
+//     result.push_back(root->val);
+// }
 
-std::vector<int> postorderTraversal(TreeNode *root)
-{
-    std::vector<int> result;
+// std::vector<int> postorderTraversal(TreeNode *root)
+// {
+//     std::vector<int> result;
 
-    traverse(root, result);
+//     traverse(root, result);
 
-    return result;
-}
+//     return result;
+// }
 
 // Iterative
 std::vector<int> postorderTraversal(TreeNode *root)

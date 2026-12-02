@@ -11,47 +11,47 @@ struct TreeNode
 };
 
 // Recursive
-void traverse(std::vector<TreeNode *> nodes, std::vector<std::vector<int>> &result)
-{
-    if (nodes.empty())
-    {
-        return;
-    }
+// void traverse(std::vector<TreeNode *> nodes, std::vector<std::vector<int>> &result)
+// {
+//     if (nodes.empty())
+//     {
+//         return;
+//     }
 
-    std::vector<int> temp;
-    std::vector<TreeNode *> next_nodes;
+//     std::vector<int> temp;
+//     std::vector<TreeNode *> next_nodes;
 
-    for (const auto &i : nodes)
-    {
-        temp.push_back(i->val);
+//     for (const auto &i : nodes)
+//     {
+//         temp.push_back(i->val);
 
-        if (i->left)
-        {
-            next_nodes.push_back(i->left);
-        }
-        if (i->right)
-        {
-            next_nodes.push_back(i->right);
-        }
-    }
+//         if (i->left)
+//         {
+//             next_nodes.push_back(i->left);
+//         }
+//         if (i->right)
+//         {
+//             next_nodes.push_back(i->right);
+//         }
+//     }
 
-    result.push_back(temp);
-    traverse(next_nodes, result);
-}
+//     result.push_back(temp);
+//     traverse(next_nodes, result);
+// }
 
-std::vector<std::vector<int>> levelOrder(TreeNode *root)
-{
-    std::vector<TreeNode *> nodes;
-    std::vector<std::vector<int>> result;
+// std::vector<std::vector<int>> levelOrder(TreeNode *root)
+// {
+//     std::vector<TreeNode *> nodes;
+//     std::vector<std::vector<int>> result;
 
-    if (root != nullptr)
-    {
-        nodes.push_back(root);
-        traverse(nodes, result);
-    }
+//     if (root != nullptr)
+//     {
+//         nodes.push_back(root);
+//         traverse(nodes, result);
+//     }
 
-    return result;
-}
+//     return result;
+// }
 
 // Iterative - Queue
 std::vector<std::vector<int>> levelOrder(TreeNode *root)
