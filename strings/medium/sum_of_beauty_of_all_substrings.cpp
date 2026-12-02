@@ -1,29 +1,29 @@
 #include <iostream>
 
 // Brute Force Solution
-int beautySum(std::string s)
-{
-    std::unordered_map<char, int> freqs;
-    int n = s.size(), sum = 0;
+// int beautySum(std::string s)
+// {
+//     std::unordered_map<char, int> freqs;
+//     int n = s.size(), sum = 0;
 
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = i; j < n; j++)
-        {
-            freqs[s[j]]++;
+//     for (int i = 0; i < n; i++)
+//     {
+//         for (int j = i; j < n; j++)
+//         {
+//             freqs[s[j]]++;
 
-            int max = INT_MIN, min = INT_MAX;
-            for (const auto &fq : freqs)
-            {
-                max = std::max(max, fq.second);
-                min = std::min(min, fq.second);
-            }
-            sum += (max - min);
-        }
-        freqs.clear();
-    }
-    return sum;
-}
+//             int max = INT_MIN, min = INT_MAX;
+//             for (const auto &fq : freqs)
+//             {
+//                 max = std::max(max, fq.second);
+//                 min = std::min(min, fq.second);
+//             }
+//             sum += (max - min);
+//         }
+//         freqs.clear();
+//     }
+//     return sum;
+// }
 
 // Gemini Optimization
 int beautySum(std::string s)
