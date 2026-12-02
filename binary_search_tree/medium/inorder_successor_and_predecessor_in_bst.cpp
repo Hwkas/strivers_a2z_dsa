@@ -10,50 +10,50 @@ public:
     TreeNode(int x, TreeNode *left, TreeNode *right) : data(x), left(left), right(right) {}
 };
 
-int findCeil(TreeNode *node, int x)
-{
-    int ceil = -1;
+// int findCeil(TreeNode *node, int x)
+// {
+//     int ceil = -1;
 
-    while (node)
-    {
-        if (node->data > x)
-        {
-            ceil = node->data;
-            node = node->left;
-        }
-        else
-        {
-            node = node->right;
-        }
-    }
+//     while (node)
+//     {
+//         if (node->data > x)
+//         {
+//             ceil = node->data;
+//             node = node->left;
+//         }
+//         else
+//         {
+//             node = node->right;
+//         }
+//     }
 
-    return ceil;
-}
+//     return ceil;
+// }
 
-int findfloor(TreeNode *root, int X)
-{
-    int floor = -1;
+// int findfloor(TreeNode *root, int X)
+// {
+//     int floor = -1;
 
-    while (root)
-    {
-        if (root->data < X)
-        {
-            floor = root->data;
-            root = root->right;
-        }
-        else
-        {
-            root = root->left;
-        }
-    }
+//     while (root)
+//     {
+//         if (root->data < X)
+//         {
+//             floor = root->data;
+//             root = root->right;
+//         }
+//         else
+//         {
+//             root = root->left;
+//         }
+//     }
 
-    return floor;
-}
+//     return floor;
+// }
 
-std::pair<int, int> predecessorSuccessor(TreeNode *root, int key)
-{
-    return {findfloor(root, key), findCeil(root, key)};
-}
+// std::pair<int, int> predecessorSuccessor(TreeNode *root, int key)
+// {
+//     return {findfloor(root, key), findCeil(root, key)};
+// }
 
 std::pair<int, int> predecessorSuccessor(TreeNode *root, int key)
 {

@@ -11,31 +11,31 @@ struct TreeNode
 };
 
 // My Solution
-void solve(TreeNode *root, int k, std::stack<int> &s)
-{
-    if (!root || s.size() == k)
-    {
-        return;
-    }
+// void solve(TreeNode *root, int k, std::stack<int> &s)
+// {
+//     if (!root || s.size() == k)
+//     {
+//         return;
+//     }
 
-    solve(root->left, k, s);
+//     solve(root->left, k, s);
 
-    if (s.size() < k)
-    {
-        s.push(root->val);
-    }
+//     if (s.size() < k)
+//     {
+//         s.push(root->val);
+//     }
 
-    solve(root->right, k, s);
-}
+//     solve(root->right, k, s);
+// }
 
-int kthSmallest(TreeNode *root, int k)
-{
-    std::stack<int> s;
+// int kthSmallest(TreeNode *root, int k)
+// {
+//     std::stack<int> s;
 
-    solve(root, k, s);
+//     solve(root, k, s);
 
-    return s.top();
-}
+//     return s.top();
+// }
 
 // Claude Solution
 void solve(TreeNode *root, int &k, int &result)
