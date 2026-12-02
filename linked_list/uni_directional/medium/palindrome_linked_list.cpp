@@ -85,20 +85,26 @@ bool isPalindrome(Node *head)
         fast = fast->next->next;
     }
 
-    Node *first_head = head, *second_head = reverse(slow->next);
+    // Keep the head of the reversed half: after reversing, slow->next points at its TAIL,
+    // so reversing slow->next again would restore only one node and cut the list
+    Node *reversed_head = reverse(slow->next);
+    Node *first_head = head, *second_head = reversed_head;
+    bool is_palindrome = true;
 
     while (second_head != nullptr)
     {
         if (first_head->data != second_head->data)
         {
-            reverse(slow->next);
-            return false;
+            is_palindrome = false;
+            break;
         }
         first_head = first_head->next;
         second_head = second_head->next;
     }
-    reverse(slow->next);
-    return true;
+
+    // Restore the original list
+    slow->next = reverse(reversed_head);
+    return is_palindrome;
 }
 
 int main()
