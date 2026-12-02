@@ -83,7 +83,12 @@ std::string reverseWords(std::string s)
             s[right++] = s[i++];
         }
         std::reverse(s.begin() + left, s.begin() + right);
-        s[right++] = ' ';
+        // When the word ends at the last char, right == n and s[n] is the string's terminator — don't write there
+        if (right < n)
+        {
+            s[right] = ' ';
+        }
+        right++;
         left = right;
         i++;
     }
