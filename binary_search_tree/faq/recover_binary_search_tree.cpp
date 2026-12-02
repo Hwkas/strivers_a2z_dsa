@@ -44,6 +44,9 @@ void findViolations(TreeNode *root)
 
 void recoverTree(TreeNode *root)
 {
+    // Globals keep their values between calls (LeetCode runs all testcases in one process), so reset them
+    previous = first = middle = last = nullptr;
+
     findViolations(root);
 
     (first && last) ? std::swap(first->val, last->val) : std::swap(first->val, middle->val);
